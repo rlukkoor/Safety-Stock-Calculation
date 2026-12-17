@@ -33,6 +33,14 @@ After renaming the columns, we address the following data quality issues:
 
 The cleaning process incorporates the feedback received from Assignment 1.
 
+![Lead time anomalies and corrections](images/SSC_01_Lead_Time.png)
+
+![Negative and missing value corrections](images/SSC_02_Data_Cleaning_1.png)
+
+![Negative and missing value corrections](images/SSC_02_Data_Cleaning_2.png)
+
+![Negative and missing value corrections](images/SSC_02_Data_Cleaning_3.png)
+
 ### 2. Geographical Data Enrichment
 
 We extract country information from the manufacturing site identifiers using `str.startswith()` and store the full country names in a new column called `country`.
@@ -44,9 +52,13 @@ We extract country information from the manufacturing site identifiers using `st
 | US | United States |
 | CA | Canada |
 
+![Country extraction from manufacturing site identifiers](images/SSC_03_Country_Extraction.png)
+
 ### 3. Inventory Filtering and Exploratory Analysis
 
 Since we are calculating safety stock, we filter the transaction data to include only records where the stocking type is MTS and the SKU number is known.
+
+![Filtering for Make-to-Stock inventory with known SKUs](images/SSC_04_Inventory_Filtering.png)
 
 The filtered dataset contains:
 
@@ -60,6 +72,10 @@ The manufacturing site and division counts include the `unknown` category where 
 
 We also identify the top and bottom 10 transactions by order quantity and total sales value. Total sales value is calculated by multiplying the unit price by the order quantity.
 
+![Exploratory analysis of transactions by total sales value](images/SSC_05_Exploratory_Analysis_1.png)
+
+![Exploratory analysis of transactions by total sales value](images/SSC_05_Exploratory_Analysis_2.png)
+
 ### 4. SKU-Level Data Transformation
 
 We use `groupby()` and `agg()` to transform the transaction-level data into SKU-level data.
@@ -72,6 +88,8 @@ The following statistics are calculated for each SKU:
 - Average lead time
 
 The resulting dataset contains one row for each of the 486 SKUs and is used for the subsequent safety stock calculations.
+
+![Aggregation of transaction data into SKU-level statistics](images/SSC_06_SKU_Transformation.png)
 
 ### 5. Parametric Safety Stock Calculation
 
@@ -98,6 +116,8 @@ For this project, we use the standard deviation of order quantity and the averag
 
 We first calculate the variability factor and then multiply it by the corresponding service level coefficient.
 
+![Parametric safety stock calculation at three service levels](images/SSC_07_Parametric_Safety_Stock.png)
+
 We then identify the largest, smallest, and average safety stock requirements at the 95% service level.
 
 ### 6. Non-Parametric Safety Stock Calculation
@@ -115,6 +135,8 @@ Where:
 - $Q_{95}$ = 95th percentile of order quantity
 - $\mu_D$ = Average order quantity
 - $\overline{L}$ = Average lead time
+
+![Non-parametric safety stock calculation using empirical quantiles](images/SSC_08_Nonparametric_Safety_Stock.png)
 
 As with the parametric approach, we identify the largest, smallest, and average safety stock requirements.
 
@@ -156,12 +178,16 @@ The calculated safety stock quantities are estimates and have not been validated
     ├── data/
     │   ├── meta_data.csv
     │   └── transaction_data.csv
-    └── notebooks/
-        └── safety_stock_calculation.ipynb
+    ├── notebooks/
+    │   └── safety_stock_calculation.ipynb
+    └── images/
+        └── Project screenshots
+        
 
-- `data/`: Contains the original datasets used in the analysis.
-- `notebooks/`: Contains the combined notebook, including the code, explanations, and results.
-- `README.md`: Provides an overview of the project, methodology, and findings.
+- ```data/```: Contains the original datasets used in the analysis.
+- ```notebooks/```: Contains the combined notebook, including the code, explanations, and results.
+- ```README.md```: Provides an overview of the project, methodology, and findings.
+- ```images/```: Contains screenshots of the key analytical steps and corresponding notebook outputs.
 
 ## Tools and Libraries
 
@@ -175,8 +201,8 @@ The calculated safety stock quantities are estimates and have not been validated
 
 1. Clone or download this repository.
 2. Ensure Python and Jupyter Notebook are installed.
-3. Install the required Python libraries using `pip install pandas numpy scipy`.
-4. Open `notebooks/safety_stock_calculation.ipynb`.
+3. Install the required Python libraries using ```pip install pandas numpy scipy```.
+4. Open ```notebooks/safety_stock_calculation.ipynb```.
 5. Run all cells in order.
 
 The original folder structure should be maintained, as the notebook uses relative file paths to access the datasets.

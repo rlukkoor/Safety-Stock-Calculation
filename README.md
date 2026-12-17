@@ -1,6 +1,6 @@
 # Safety Stock Calculation Project
 
-**OM 620 | California State University San Marcos | Fall 2026**
+**Rohith Lukkoor - OM 620 - California State University San Marcos - Fall 2026**
 
 ## Project Overview
 
